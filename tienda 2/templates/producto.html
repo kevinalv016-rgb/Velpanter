@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>{{ producto.nombre }}</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(180deg,#0a0a0a,#1a001f);
+margin:0;
+color:white;
+}
+
+/* FLECHA VOLVER */
+
+.flecha{
+position:fixed;
+top:20px;
+left:20px;
+background:#200030;
+padding:10px 15px;
+border-radius:50px;
+text-decoration:none;
+font-size:20px;
+font-weight:bold;
+color:white;
+box-shadow:0 0 10px rgba(176,38,255,0.5);
+transition:0.3s;
+z-index:1000;
+border:1px solid #b026ff;
+}
+
+.flecha:hover{
+background:#b026ff;
+color:white;
+transform:scale(1.1);
+}
+
+/* CONTENEDOR */
+
+.contenedor{
+width:70%;
+margin:80px auto;
+background:#111;
+padding:30px;
+border-radius:12px;
+display:flex;
+gap:40px;
+box-shadow:0 0 20px rgba(176,38,255,0.4);
+}
+
+/* IMAGEN PRINCIPAL */
+
+.imagen-principal{
+width:350px;
+height:350px;
+object-fit:contain;
+border-radius:10px;
+background:#1a001f;
+}
+
+/* MINIATURAS */
+
+.miniaturas{
+display:flex;
+gap:10px;
+margin-top:15px;
+}
+
+.miniaturas img{
+width:70px;
+height:70px;
+object-fit:cover;
+border-radius:6px;
+cursor:pointer;
+border:2px solid transparent;
+transition:0.3s;
+}
+
+.miniaturas img:hover{
+border:2px solid #b026ff;
+transform:scale(1.05);
+}
+
+/* PRECIO */
+
+.precio{
+font-size:24px;
+color:#00ff88;
+font-weight:bold;
+}
+
+/* SELECT Y INPUT */
+
+select,input{
+padding:8px;
+margin-top:10px;
+width:150px;
+border-radius:6px;
+border:none;
+background:#1a001f;
+color:white;
+}
+
+/* BOTON */
+
+button{
+margin-top:20px;
+background:#b026ff;
+color:white;
+border:none;
+padding:12px 18px;
+border-radius:6px;
+cursor:pointer;
+font-size:15px;
+transition:0.3s;
+}
+
+button:hover{
+background:#8a00d4;
+transform:scale(1.05);
+}
+
+</style>
+</head>
+<body>
+
+{% if producto %}
+<a href="javascript:history.back()" class="flecha">←</a>
+{% endif %}
+
+<div class="contenedor"
+data-precio="{{ producto.precio }}"
+data-nombre="{{ producto.nombre }}">
+
+<!-- GALERÍA -->
+
+<div>
+
+<img id="imagenPrincipal"
+class="imagen-principal"
+src="{{ producto.imagenes[0] }}">
+
+<div class="miniaturas">
+{% for img in producto.imagenes %}
+<img src="{{ img }}" onclick="cambiarImagen('{{ img }}')">
+{% endfor %}
+</div>
+
+</div>
+
+<div>
+
+<h2>{{ producto.nombre }}</h2>
+
+<p class="precio">Precio: ${{ producto.precio }}</p>
+
+{% if producto.tallas and producto.tallas|length > 0 %}
+
+<h3>Tallas disponibles:</h3>
+
+<select id="talla">
+{% for talla in producto.tallas %}
+<option value="{{ talla }}">{{ talla }}</option>
+{% endfor %}
+</select>
+
+{% endif %}
+
+{% if producto.colores and producto.colores|length > 0 %}
+
+<h3>Colores disponibles:</h3>
+
+<select id="color">
+{% for color in producto.colores %}
+<option value="{{ color }}">{{ color }}</option>
+{% endfor %}
+</select>
+
+{% endif %}
+
+{% if producto.pz %}
+
+<h3>Cantidad:</h3>
+
+<input type="number" id="cantidad" value="1" min="1">
+
+{% endif %}
+
+<br><br>
+
+<button onclick="comprar()">Comprar por WhatsApp</button>
+
+</div>
+
+</div>
+
+<script>
+
+function cambiarImagen(nuevaSrc){
+document.getElementById("imagenPrincipal").src = nuevaSrc;
+}
+
+function comprar(){
+
+const contenedor=document.querySelector(".contenedor");
+const precio=parseFloat(contenedor.dataset.precio);
+const nombre=contenedor.dataset.nombre;
+
+let mensaje="Hola, quiero comprar:%0A";
+mensaje+=nombre+"%0A";
+mensaje+="Precio unitario: $"+precio+"%0A";
+
+let cantidadInput=document.getElementById("cantidad");
+let cantidad=cantidadInput ? parseInt(cantidadInput.value) : 1;
+
+mensaje+="Cantidad: "+cantidad+"%0A";
+
+let tallaSelect=document.getElementById("talla");
+let colorSelect=document.getElementById("color");
+
+if(tallaSelect){
+mensaje+="Talla: "+tallaSelect.value+"%0A";
+}
+
+if(colorSelect){
+mensaje+="Color: "+colorSelect.value+"%0A";
+}
+
+let total=cantidad*precio;
+mensaje+="Total: $"+total;
+
+window.open("https://wa.me/527226831328?text=" + mensaje, "_blank");
+}
+
+</script>
+
+</body>
+</html>

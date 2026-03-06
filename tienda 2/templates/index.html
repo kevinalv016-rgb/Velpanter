@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Velpanther</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    background:linear-gradient(180deg,#0a0a0a,#1a001f);
+    color:white;
+}
+
+/* HEADER */
+
+.header{
+    text-align:center;
+    padding:30px 10px 10px 10px;
+}
+
+.logo{
+    font-size:50px;
+    font-weight:bold;
+    letter-spacing:4px;
+    color:#b026ff;
+}
+
+.logo-img{
+    width:250px;
+    height:300px;
+    margin-top:10px;
+}
+
+/* MENU */
+
+nav{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    padding:20px;
+}
+
+nav a{
+    background:#200030;
+    color:white;
+    text-decoration:none;
+    padding:12px 25px;
+    border-radius:8px;
+    font-weight:bold;
+    transition:0.3s;
+    border:1px solid #b026ff;
+}
+
+nav a:hover{
+    background:#b026ff;
+    transform:scale(1.08);
+}
+
+/* CONTENIDO */
+
+.container{
+    width:90%;
+    margin:auto;
+    padding:30px 0;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+/* DESCRIPCION */
+
+.descripcion{
+    text-align:center;
+    max-width:700px;
+    margin:10px auto 30px auto;
+    font-size:16px;
+    color:#cfcfcf;
+}
+
+/* PRODUCTOS */
+
+.productos{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap:30px;
+}
+
+/* TARJETAS */
+
+.card{
+    background:#111;
+    border-radius:12px;
+    padding:15px;
+    text-align:center;
+    box-shadow:0 0 15px rgba(176,38,255,0.4);
+    transition:0.3s;
+    height:420px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 0 25px rgba(176,38,255,0.8);
+}
+
+/* IMAGEN */
+
+.card img{
+    width:100%;
+    height:230px;
+    object-fit:contain;
+    margin-bottom:10px;
+    cursor:pointer;
+}
+
+/* BOTON */
+
+.btn{
+    display:inline-block;
+    background:#b026ff;
+    color:white;
+    padding:10px 15px;
+    text-decoration:none;
+    border-radius:6px;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#8a00d4;
+    transform:scale(1.05);
+}
+
+/* REDES SOCIALES */
+
+.redes{
+    text-align:center;
+    margin-top:50px;
+    margin-bottom:40px;
+}
+
+.redes a{
+    display:inline-block;
+    margin:10px;
+    padding:12px 25px;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:bold;
+    color:white;
+    transition:0.3s;
+}
+
+.facebook{
+    background:#1877F2;
+}
+
+.instagram{
+    background:#E4405F;
+}
+
+.redes a:hover{
+    transform:scale(1.1);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NOMBRE -->
+<div class="header">
+
+<div class="logo">
+VELPANTHER
+</div>
+
+<img src="/static/img/Logo.png" class="logo-img">
+
+</div>
+
+<!-- MENU -->
+
+<nav>
+
+<a href="/">Productos</a>
+
+<a href="/encargo">Productos por Encargo</a>
+
+</nav>
+
+<div class="container">
+
+{% if pagina == "ventas" %}
+
+<h1>Productos Disponibles</h1>
+
+<p class="descripcion">
+Las compras se realizan exclusivamente vía WhatsApp.
+El pago se efectúa en efectivo al momento de la entrega del producto.
+<br><br>
+El tiempo estimado de entrega es de 1 a 2 días hábiles (lunes a jueves).
+<br><br>
+Contamos con servicio de entrega en:
+<strong>San Lucas Tepemajalco, San Antonio La Isla, Santa Maria Rayón, Santiaguito, Tenango del Valle y San Dimas.</strong>
+</p>
+
+{% else %}
+
+<h1>Productos por Encargo</h1>
+
+<p class="descripcion">
+Los productos de esta sección se trabajan exclusivamente bajo pedido.
+<br><br>
+El pago se efectúa en efectivo contra entrega.
+<br><br>
+El tiempo estimado de entrega es de 2 a 3 días hábiles como máximo.
+Agradecemos tu preferencia y confianza.
+</p>
+
+{% endif %}
+
+<div class="productos">
+
+{% for producto in productos %}
+
+<div class="card">
+
+<a href="/producto/{{ pagina }}/{{ producto.id }}">
+<img src="{{ producto.imagenes[0] }}" alt="{{ producto.nombre }}">
+</a>
+
+<h3>{{ producto.nombre }}</h3>
+
+<p><strong>$ {{ producto.precio }}</strong></p>
+
+<a class="btn" href="/producto/{{ pagina }}/{{ producto.id }}">
+Ver Producto
+</a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<!-- BOTONES REDES -->
+
+<div class="redes">
+
+<h2>Síguenos</h2>
+
+<a class="facebook" href="https://www.facebook.com/share/1CJNy98d7Q/" target="_blank">
+Facebook
+</a>
+
+<a class="instagram" href="https://www.instagram.com/vel_panther?utm_source=qr&igsh=MWx0d2lzc3U0MWpiaw%3D%3D" target="_blank">
+Instagram
+</a>
+
+</div>
+
+</div>
+
+</body>
+</html>
